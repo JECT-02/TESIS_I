@@ -1,0 +1,197 @@
+================================================================================
+RESULTADOS NUMERICOS - COMPARACION ARIMA vs ELASTIC NET
+Generado: 2025-12-09 18:14:57
+================================================================================
+
+
+================================================================================
+SECCION 1: METRICAS PRINCIPALES DE ERROR
+================================================================================
+
+RMSE_ARIMA = 9.974341
+RMSE_ELASTIC_NET = 0.245266
+MEJORA_RMSE_PCT = 97.54
+
+MAE_ARIMA = 4.404357
+MAE_ELASTIC_NET = 0.147168
+MEJORA_MAE_PCT = 96.66
+
+MAPE_ARIMA = 1117.86
+MAPE_ELASTIC_NET = 52.75
+
+MSE_ARIMA = 99.487478
+MSE_ELASTIC_NET = 0.060155
+
+MEDAE_ARIMA = 1.669753
+MEDAE_ELASTIC_NET = 0.087106
+
+SMAPE_ARIMA = 81.29
+SMAPE_ELASTIC_NET = 9.60
+
+MASE_ARIMA = 1.874802
+MASE_ELASTIC_NET = 0.062645
+NOTA: MASE < 1 indica mejor que modelo naive
+
+[ERRORES EXTREMOS - ARIMA]
+MAX_ERROR = 56.637900
+MIN_ERROR = 0.106813
+PERCENTIL_95 = 20.553407
+PERCENTIL_99 = 45.058071
+
+[ERRORES EXTREMOS - ELASTIC NET]
+MAX_ERROR = 1.734310
+MIN_ERROR = 0.000879
+PERCENTIL_95 = 0.383484
+PERCENTIL_99 = 0.710421
+
+[TRACKING SIGNAL - ARIMA]
+TRACKING_SIGNAL = -16.520699
+ERROR_ACUMULADO = -72.763060
+TIENE_SESGO = True
+
+[TRACKING SIGNAL - ELASTIC NET]
+TRACKING_SIGNAL = -48.133547
+ERROR_ACUMULADO = -7.083735
+TIENE_SESGO = True
+
+COEF_VAR_ERROR_ARIMA = 186.59
+COEF_VAR_ERROR_EN = 4.44
+
+RATIO_VARIANZAS_ARIMA = 0.001795
+RATIO_VARIANZAS_EN = 1.010287
+NOTA: Ratio cercano a 1 indica buena captura de volatilidad
+
+[DURBIN-WATSON - ARIMA]
+DW_STATISTIC = 0.418205
+CONCLUSION = autocorr_positiva
+
+[DURBIN-WATSON - ELASTIC NET]
+DW_STATISTIC = 1.158489
+CONCLUSION = autocorr_positiva
+NOTA: DW ~ 2 indica ausencia de autocorrelacion
+
+[R-CUADRADO AJUSTADO - ARIMA]
+R2 = -0.008109
+R2_AJUSTADO = -0.017274
+
+[R-CUADRADO AJUSTADO - ELASTIC NET]
+R2 = 0.999390
+R2_AJUSTADO = 0.999362
+
+[INTERVALOS DE CONFIANZA 95% - ARIMA]
+COBERTURA_PCT = 93.75
+ANCHO_PROMEDIO = 39.015673
+STD_RESIDUOS = 9.953161
+
+[INTERVALOS DE CONFIANZA 95% - ELASTIC NET]
+COBERTURA_PCT = 97.32
+ANCHO_PROMEDIO = 0.928909
+STD_RESIDUOS = 0.236971
+NOTA: Cobertura esperada ~ 95% para intervalo de confianza
+
+================================================================================
+SECCION 2: COEFICIENTE U DE THEIL Y DESCOMPOSICION
+================================================================================
+
+[ARIMA]
+THEIL_U = 1.537303
+U_M_SESGO = 0.004242
+U_S_VARIANZA = 0.909682
+U_C_COVARIANZA = 0.086075
+
+[ELASTIC NET]
+THEIL_U = 0.037802
+U_M_SESGO = 0.066499
+U_S_VARIANZA = 0.043179
+U_C_COVARIANZA = 0.890322
+
+================================================================================
+SECCION 3: EXACTITUD DIRECCIONAL
+================================================================================
+
+[ARIMA]
+EXACTITUD_PCT = 50.45
+ACIERTOS = 56
+TOTAL = 111
+
+[ELASTIC NET]
+EXACTITUD_PCT = 98.20
+ACIERTOS = 109
+TOTAL = 111
+
+================================================================================
+SECCION 4: TEST DE DIEBOLD-MARIANO
+================================================================================
+
+DM_STATISTIC = 2.532598
+P_VALUE = 0.012720
+MEAN_LOSS_DIFF = 99.427322
+STANDARD_ERROR = 39.259029
+CONCLUSION = significativo
+NIVEL_SIGNIFICANCIA = 0.05
+
+================================================================================
+SECCION 5: ANALISIS DE RESIDUOS
+================================================================================
+
+[ARIMA - Residuos]
+MEDIA = -0.649670
+STD = 9.953161
+MIN = -42.677271
+MAX = 56.637900
+
+[ELASTIC NET - Residuos]
+MEDIA = -0.063248
+STD = 0.236971
+MIN = -1.734310
+MAX = 0.326176
+
+[Test Ljung-Box (12 lags)]
+ARIMA_Q_STAT = 158.9117
+ARIMA_P_VALUE = 0.0000
+ARIMA_CONCLUSION = autocorrelacion
+EN_Q_STAT = 29.6038
+EN_P_VALUE = 0.0032
+EN_CONCLUSION = autocorrelacion
+
+[Test Jarque-Bera]
+ARIMA_JB_STAT = 1206.3267
+ARIMA_P_VALUE = 0.0000
+ARIMA_SKEWNESS = 1.4507
+ARIMA_KURTOSIS = 15.8139
+ARIMA_CONCLUSION = no_normal
+EN_JB_STAT = 2140.7980
+EN_P_VALUE = 0.0000
+EN_SKEWNESS = -3.3225
+EN_KURTOSIS = 20.3614
+EN_CONCLUSION = no_normal
+
+================================================================================
+SECCION 6: PREDICCIONES VS VALORES REALES
+================================================================================
+
+CORRELACION_ARIMA = -0.024043
+CORRELACION_EN = 0.999730
+R2_ARIMA = 0.000578
+R2_EN = 0.999460
+
+================================================================================
+SECCION 7: RESUMEN CONSOLIDADO
+================================================================================
+
+[METRICAS COMPARATIVAS]
+Metrica                             ARIMA     Elastic Net      Diferencia
+---------------------------------------------------------------------------
+RMSE                               9.9743          0.2453          9.7291
+MAE                                4.4044          0.1472          4.2572
+MAPE (%)                          1117.86           52.75         1065.11
+Theil U                            1.5373          0.0378          1.4995
+Exactitud Direccional (%)           50.45           98.20           47.75
+Correlacion                       -0.0240          0.9997          1.0238
+R-cuadrado                         0.0006          0.9995          0.9989
+
+[OBSERVACIONES]
+N_OBSERVACIONES_TEST = 112
+RANGO_Y_TEST = [-39.28, 59.90]
+MEDIA_Y_TEST = 2.6439
+STD_Y_TEST = 9.9341
